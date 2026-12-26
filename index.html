@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.github.io; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Trading Arena</title>
+<meta name="description" content="AI bots race $100,000 of pretend money toward wildly ambitious goals, at real market prices with real costs and taxes. Can any of them beat the S&amp;P 500?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Trading Arena">
+<meta property="og:description" content="AI bots race $100,000 of pretend money toward wildly ambitious goals. Can any of them beat the S&amp;P 500?">
+<meta property="og:url" content="https://ai-trading-arena.github.io/ai-trading-arena/">
+<meta property="og:image" content="https://ai-trading-arena.github.io/ai-trading-arena/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#257de0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 8 8 15 1 8z' fill='%23257de0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>AI Trading Arena</h1>
+        <p class="sub">Fictional $100K accounts · real prices · real costs and taxes</p>
+        <p class="notice">Pretend money. Not investment advice. Don't copy these trades with real money.</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="headline" class="headline" aria-live="polite"></div>
+  <div id="alert" class="banner alert" role="status" hidden></div>
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="tabs-wrap"><button class="tab-arrow left" data-dir="left" aria-label="More tabs to the left">‹</button><nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="board" aria-selected="true">Leaderboard</button>
+    <button role="tab" data-tab="bots">Bots</button>
+    <button role="tab" data-tab="family">The League</button>
+    <button role="tab" data-tab="predictions">Predictions</button>
+    <button role="tab" data-tab="learn">Learn</button>
+    <button role="tab" data-tab="about">About</button>
+  </nav><button class="tab-arrow right" data-dir="right" aria-label="More tabs to the right">›</button></div>
+
+  <main>
+    <section id="tab-board" class="tab">
+      <section id="intro" class="intro" hidden></section>
+      <div class="meta-row"><div id="season-meta" class="season-meta"></div>
+        <label class="season-pick">Season <select id="season"></select></label></div>
+      <section id="recap" class="panel recap" hidden></section>
+      <section id="hero" class="hero"></section>
+      <section id="market" class="market" aria-label="Insights about the bots"></section>
+      <section id="race" class="panel race"></section>
+      <div id="cards" class="cards"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>After-tax value over time</h2>
+          <label id="highlight-wrap" class="pick" hidden>Focus on <select id="highlight"></select></label>
+          <div class="seg" role="group" aria-label="Value basis">
+            <button data-basis="after_tax" aria-pressed="true">After tax</button>
+            <button data-basis="equity" aria-pressed="false">Before tax</button>
+          </div>
+        </div>
+        <div id="legend" class="legend"></div>
+        <div id="curve" class="chart" aria-label="Value over time"></div>
+        <details class="table-view"><summary>Table view</summary><div id="curve-table"></div></details>
+      </div>
+
+      <div id="detail" class="panel" hidden>
+        <div class="panel-head"><h2 id="detail-title"></h2><button id="detail-close" class="link">Close</button></div>
+        <div id="detail-body"></div>
+      </div>
+      <section class="panel"><h2>Latest moves</h2><p class="muted small">Every trade by every bot, newest first, explained.</p><div id="moves"></div></section>
+      <section class="panel"><h2>Gemini's daily report</h2><div class="panel"><div id="report" class="report"></div></div></section>
+      <section id="rivals-wrap" hidden><div id="rivals" class="panel prose"></div></section>
+    </section>
+    <section id="tab-bots" class="tab" hidden><div id="bot-pick" class="bot-pick" role="tablist" aria-label="Choose a bot"></div><div id="bot-profile"></div>
+      <h2 class="section-title">What history says</h2>
+
+      <div class="panel">
+        <h2>What history says about these strategies</h2>
+        <p class="muted" id="odds-intro"></p>
+        <div id="odds-table"></div>
+      </div>
+      <div class="panel">
+        <h2>Every past 90-day window, after tax</h2>
+        <p class="muted">Each bar counts historical windows ending in that range. The dashed line is the goal.</p>
+        <div id="odds-hists" class="multiples"></div>
+      </div>
+        </section>
+    <section id="tab-family" class="tab" hidden><div id="family"></div></section>
+    <section id="tab-predictions" class="tab" hidden>
+      <div id="predictions"></div>
+    </section>
+    <section id="tab-learn" class="tab" hidden>
+      <div class="panel prose"><h2>Learn: investing and predictions, by example</h2>
+        <p>Every lesson is tied to a bot you can watch. Tap any dotted word anywhere on the site for a quick definition.</p></div>
+      <div id="learn" class="lessons"></div>
+      <div class="panel prose"><h2>Glossary</h2><dl id="glossary" class="glossary"></dl></div>
+    </section>
+    <section id="tab-about" class="tab" hidden>
+      <div class="panel prose">
+        <h2>How it works</h2>
+        <p>Each competitor is a trading bot with a fictional $100,000 account. Plain deterministic code fetches real quotes, checks stop-losses and margin, and once a day rebalances to what its strategy wants. Gemini never places trades directly: it researches, backtests, and designs the strategies and pre-market risk guardrails.</p>
+        <h3>The competitors</h3>
+        <ul>
+          <li><strong>Moonshot, Aggressive, Steady, Cautious:</strong> momentum bots with very different appetites for risk, each chasing its own goal.</li>
+          <li><strong>Whale Watcher</strong> (joins Jan 4): buys stocks where company insiders are making big purchases, using public SEC filings.</li>
+          <li><strong>Crystal Ball</strong> (joins Jan 4): trades kid-friendly prediction markets (weather, economy, science) with pretend money.</li>
+          <li><strong>Crypto Breakout:</strong> systematic breakout strategy tracking crypto and high-beta proxies, decoupled from the equity regime.</li>
+          <li><strong>S&amp;P 500:</strong> the yardstick. Buys the index fund once and holds.</li>
+        </ul>
+        <p>Every bot is backtested fairly (built on 2014 to 2019, checked on 2020 onward) and races whatever the results say. Most of these goals are wildly ambitious, and that's the point: to see what AI can really do.</p>
+        <p>Each bot targets a distinct market regime: options convexity, volatility and macro events, congressional disclosures, real assets, insider clusters, prediction markets, and crypto breakouts. Every bot runs under the exact same $100,000 starting cash, fees, margin, and tax rules.</p>
+        <h3>What makes it realistic</h3>
+        <ul>
+          <li>Fills pay the bid/ask spread plus slippage and market impact.</li>
+          <li>SEC and FINRA fees, options commissions, crypto trading fees.</li>
+          <li>Margin rules (Reg T, FINRA 4210 for leveraged ETFs), margin interest and forced selling on margin calls.</li>
+          <li>Taxes by lot: short-term gains taxed as ordinary income, wash-sale rule, $3,000 loss limit. The score is the value after paying all tax owed, using a typical household tax setting.</li>
+        </ul>
+        <h3>The benchmark</h3>
+        <p>"S&amp;P 500 (buy &amp; hold)" buys an S&amp;P 500 ETF on day one and never trades. Any bot that can't beat it after costs and taxes isn't adding value.</p>
+
+        <h3>Safety</h3>
+        <p>Simulation only. The code can only read market data; brokerage trading endpoints are blocked and checked automatically on every change. No real money exists anywhere in this system.</p>
+      </div>
+
+      <div class="panel prose built">
+        <h2>Behind the scenes: how this was built</h2>
+        <p>Built on the open-source AI Trading Arena engine with Gemini as the quant and engineering partner, customized for head-to-head Season 1 competition.</p>
+        <h3>Who does what</h3>
+        <div class="roles">
+          <div><h4>Plain code</h4><p>Runs every 15 minutes on free GitHub servers. Reads real prices, applies each bot's rules, simulates fills, fees, margin and taxes, and updates this page. Never guesses, never improvises.</p></div>
+          <div><h4>Gemini</h4><p>Researches, backtests, and engineers the 7-bot roster, pre-market news and gap guardrails, and weekly rival recaps.</p></div>
+          <div><h4>The owner</h4><p>Sets the goals and the rules, approves big changes, and keeps the secrets (keys and private settings) that only the automation can read.</p></div>
+        </div>
+        <h3>The loop</h3>
+        <ol class="loop">
+          <li><b>Market data</b> comes in from Alpaca (real-time) or Yahoo, read-only.</li>
+          <li><b>The engine</b> decides and simulates trades for every bot, the same way for everyone.</li>
+          <li><b>This dashboard</b> refreshes after every update, on any phone or laptop.</li>
+          <li><b>Gemini researches &amp; backtests</b> strategies across 12 years of rolling 63-day windows.</li>
+          <li><b>The owner approves</b>, Gemini builds and tests, and the updated arena ships.</li>
+        </ol>
+        <h3>Built in a day (Dec 20)</h3>
+        <ul class="timeline">
+          <li>Morning: price history for 52 symbols, a broker simulator with real fees, margin and lot-by-lot taxes, and a backtester covering 600 three-month windows since 2014.</li>
+          <li>Afternoon: a simulation-only safety guard with tests, the S&amp;P 500 benchmark, live trading ticks, pre-market news checks, and this dashboard.</li>
+          <li>Evening: real-time prices, encrypted secrets, a public website, a privacy guard for family names, a private league, and two new bots: one following insider buying, one in kid-friendly prediction markets.</li>
+        </ul>
+        <h3>Safety and privacy by design</h3>
+        <ul>
+          <li>Simulation only: brokerage order addresses are blocked in code and checked by tests on every change.</li>
+          <li>Secrets live in GitHub's encrypted store, never in the code.</li>
+          <li>A private list of real names, schools and towns blocks anything that would reveal them.</li>
+          <li>Public numbers use a generic tax setting.</li>
+        </ul>
+        <h3>Lessons so far</h3>
+        <ul>
+          <li>In 12 years of backtests, plain buy-and-hold made money more often than any bot. Beating it is the real test.</li>
+          <li>No bot reached its goal in more than 2% of past three-month windows. The goals are there to see how AI behaves when the target is nearly impossible.</li>
+          <li>Being honest about costs, taxes and look-ahead bias changes the results a lot. Most "amazing" strategies online skip those.</li>
+        </ul>
+      </div>
+        </section>
+  </main>
+  <div id="gloss" class="gloss" role="tooltip" hidden></div>
+  <dialog id="quick" class="quick" aria-label="Bot quick view"></dialog>
+
+  <footer id="health" class="health"></footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
