@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="attractor">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.github.io; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero-Day Alpha · Season 1 Cup</title>
+<meta name="description" content="Zero-Day Alpha: live cyber-quant scoreboard for the Season 1 AI Trading Cup.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zero-Day Alpha · Season 1 Cup">
+<meta property="og:description" content="Live 4-Bucket Season 1 Trading Cup standings: Zero-Day Alpha vs. CTO Arena vs. Osprey.">
+<meta property="og:url" content="https://security-dude.github.io/ai-trading-arena/">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot-screen" class="boot-screen" role="status" aria-label="Initializing Zero-Day Alpha">
+  <div class="boot-grid" aria-hidden="true"></div>
+  <div class="boot-core">
+    <div class="boot-reticle">
+      <svg class="boot-rings" viewBox="0 0 180 180" aria-hidden="true">
+        <circle class="ring-outer" cx="90" cy="90" r="82" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" stroke-dasharray="18 8 4 8"/>
+        <circle class="ring-mid" cx="90" cy="90" r="68" fill="none" stroke="rgba(52,211,153,0.55)" stroke-width="1.5" stroke-dasharray="42 16 10 16"/>
+        <circle class="ring-inner" cx="90" cy="90" r="54" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1" stroke-dasharray="3 5"/>
+      </svg>
+      <img src="logo.png" alt="Zero-Day Alpha" class="boot-logo" width="76" height="76">
+    </div>
+    <div class="boot-title">ZERO-DAY ALPHA</div>
+    <div class="boot-sub">AUTONOMOUS QUANT ARENA // V5.1</div>
+    <div class="boot-bar-wrap">
+      <div class="boot-bar-track"><div class="boot-bar-fill" id="boot-bar"></div></div>
+      <span class="boot-pct" id="boot-pct">00%</span>
+    </div>
+    <div class="boot-log" id="boot-log">[ .. ] INITIALIZING SECURE TELEMETRY LINK</div>
+    <button type="button" class="boot-skip" id="boot-skip">CLICK ANYWHERE TO ENTER WITH SOUND</button>
+  </div>
+</div>
+<div class="atmo-bg" aria-hidden="true"></div>
+<canvas id="atmo-canvas" class="atmo-canvas" aria-hidden="true"></canvas>
+<div class="shell">
+  <div class="hud-bar" role="region" aria-label="System telemetry">
+    <div class="in hud-bar-in">
+      <span><b class="hud-code">SYS.00</b> ZERO-DAY ALPHA // QUANT COMMAND</span>
+      <span class="hud-sep">·</span>
+      <span>PROTOCOL <b class="hud-hi">V5.1 4-BUCKET CUP</b></span>
+      <span class="hud-sep">·</span>
+      <span class="hud-hide-sm">SEC <b class="hud-ok">PUBLIC TELEMETRY ONLY</b></span>
+      <span class="hud-clock" id="hud-clock">--:--:-- ET</span>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="in">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-reticle">
+            <svg class="boot-rings" viewBox="0 0 180 180" aria-hidden="true">
+              <circle class="ring-outer" cx="90" cy="90" r="82" fill="none" stroke="rgba(103,232,249,0.48)" stroke-width="2" stroke-dasharray="18 8 4 8"/>
+              <circle class="ring-mid" cx="90" cy="90" r="68" fill="none" stroke="rgba(52,211,153,0.58)" stroke-width="2.2" stroke-dasharray="42 16 10 16"/>
+              <circle class="ring-inner" cx="90" cy="90" r="54" fill="none" stroke="rgba(103,232,249,0.32)" stroke-width="1.6" stroke-dasharray="3 5"/>
+            </svg>
+            <img src="logo.png" alt="Zero-Day Alpha logo" class="brand-logo" width="46" height="46">
+          </div>
+          <div>
+            <h1 class="brand-title">ZERO-DAY ALPHA</h1>
+            <span class="brand-sub" id="page-title">AUTONOMOUS QUANT ARENA // PRE-SEASON PRACTICE</span>
+          </div>
+        </div>
+        <div class="top-right">
+          <div class="audio-pill" aria-label="Scoreboard audio controls">
+            <button id="audio-toggle" class="audio-btn" type="button" aria-pressed="false" title="Toggle 2Advanced-inspired cyber audio &amp; UI SFX">
+              <canvas id="audio-viz" class="audio-viz" width="44" height="14" aria-hidden="true"></canvas>
+              <span id="audio-label">OFF</span>
+            </button>
+            <select id="audio-vibe" class="audio-select" aria-label="Music vibe">
+              <option value="attractor">Attractor Horizon</option>
+              <option value="telemetry">Midnight Telemetry</option>
+              <option value="obsidian">Obsidian Drift</option>
+            </select>
+          </div>
+          <nav class="season-nav" id="season-nav" aria-label="Season switcher"></nav>
+          <div class="status-pill" id="status-pill" role="status">
+            <span class="dot" id="status-dot"></span>
+            <span id="status-text">Loading live feed…</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="lead" id="page-sub">Seven independent bots · $100K simulated capital · Live Alpaca quotes, fees &amp; taxes.</p>
+
+      <!-- Slim 3-Arena Live Cup Ribbon (11-Point Segmented Pips) -->
+      <div class="cup-ribbon hud-w" style="--i:0" id="cup-ribbon" aria-label="Live Cup Standings">
+        <span class="hud-scan" aria-hidden="true"></span>
+        <div class="cup-strip" id="cup-strip"></div>
+        <div class="tower-bonus" id="tower-bonus"></div>
+      </div>
+
+      <!-- Unified Interactive Twin-Pane Cockpit: Left = Equity Chart | Right = Interactive 4-Bucket Inspector -->
+      <div class="cockpit-v2">
+        <div class="stage hud-w" style="--i:1">
+          <span class="hud-scan" aria-hidden="true"></span>
+          <div class="stage-bar">
+            <div class="stage-title">EQUITY TELEMETRY // ZERO-DAY ALPHA VS. S&amp;P 500</div>
+            <div class="seg" role="group" aria-label="Value basis">
+              <button data-basis="after_tax" aria-pressed="true">After Tax</button>
+              <button data-basis="equity" aria-pressed="false">Before Tax</button>
+            </div>
+          </div>
+          <div class="legend" id="main-legend"></div>
+          <div class="chart-wrap" id="main-chart" aria-label="Bot values over time"></div>
+          <p class="readout" id="main-readout">Hover or tap chart to inspect daily values · Click any bucket on the right to inspect its race.</p>
+        </div>
+
+        <!-- Right Column: Live Interactive 4-Bucket Cup Inspector -->
+        <aside class="inspector hud-w" style="--i:2" aria-label="Interactive 4-Bucket Cup Inspector">
+          <span class="hud-scan" aria-hidden="true"></span>
+          <div class="insp-head">
+            <span><span class="sec-code">CUP //</span> BUCKET INSPECTOR</span>
+            <span class="tower-cap" id="cup-cap">11 PTS</span>
+          </div>
+          <div class="insp-tabs" id="insp-tabs" role="tablist" aria-label="Bucket selector"></div>
+          <div class="insp-body" id="insp-body"></div>
+          <div class="insp-bonus" id="insp-bonus"></div>
+        </aside>
+      </div>
+
+      <!-- Full-Width 7-Bot Fleet Telemetry Dock (Clean 4x2 Balanced Grid) -->
+      <div class="fleet-dock hud-w" style="--i:0">
+        <span class="hud-scan" aria-hidden="true"></span>
+        <div class="dock-head">
+          <span><span class="sec-code">FLEET //</span> ZERO-DAY ALPHA 7-BOT ROSTER</span>
+          <span class="sec-meta">Click any bot to spotlight its curve vs. S&amp;P 500</span>
+        </div>
+        <div class="bot-grid" id="bot-grid"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="in">
+    <!-- Cross-Arena Full Leaderboard (Clean Drawer Below Cockpit) -->
+    <section class="sec" id="sec-rivals">
+      <div class="sec-head">
+        <h2><span class="sec-code">SYS.03 //</span> All Arenas Full Leaderboard</h2>
+        <span class="sec-meta" id="rivals-meta">Live totals from each team's public summary.json</span>
+      </div>
+      <div class="table-card hud-w" style="--i:0">
+        <span class="hud-scan" aria-hidden="true"></span>
+        <div class="scroll">
+          <table id="rivals-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Bot</th>
+                <th>Team</th>
+                <th>Bucket</th>
+                <th>After-Tax Value</th>
+                <th>Return</th>
+                <th>vs. SPY</th>
+              </tr>
+            </thead>
+            <tbody id="rivals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="in foot">
+    <p><strong>Zero-Day Alpha</strong> · Simulation only. Not investment advice. Real market quotes, retail fees, margin, and estimated short-term taxes.</p>
+    <p class="muted">Strategy code, parameters, and live holdings are intentionally redacted. Only public totals, buckets, and daily curves are published.</p>
+  </footer>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="audio.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
